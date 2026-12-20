@@ -4,20 +4,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>APP NAME</title>
-  <meta name="description" content="REPLACE: one sentence on what this gift does.">
+  <title>Snow Globe</title>
+  <meta name="description" content="Shake a snow globe, add a short message, and send it as a link. Drag to stir the snow, tap to shake. No sign-up, nothing stored on a server.">
   <meta name="theme-color" content="#FBF6EE">
 
   <!-- Open Graph and Twitter. Replace the REPLACE_ME host after the Vercel URL exists.
        Per-app image slot: /og/og.png (1200x630). Never change it after release. -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="APP NAME">
-  <meta property="og:description" content="REPLACE: one sentence on what this gift does.">
+  <meta property="og:title" content="Snow Globe">
+  <meta property="og:description" content="Shake a snow globe, add a short message, and send it as a link. Drag to stir the snow, tap to shake. No sign-up, nothing stored on a server.">
   <meta property="og:image" content="https://REPLACE_ME.vercel.app/og/og.png">
   <meta property="og:url" content="https://REPLACE_ME.vercel.app/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="APP NAME">
-  <meta name="twitter:description" content="REPLACE: one sentence on what this gift does.">
+  <meta name="twitter:title" content="Snow Globe">
+  <meta name="twitter:description" content="Shake a snow globe, add a short message, and send it as a link. Drag to stir the snow, tap to shake. No sign-up, nothing stored on a server.">
   <meta name="twitter:image" content="https://REPLACE_ME.vercel.app/og/og.png">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -34,17 +34,44 @@
     <div class="hero-band">
       <div class="container container--narrow">
         <p class="eyebrow" id="gift-eyebrow"></p>
-        <h1 class="fx-fade-rise" id="app-title">APP NAME</h1>
-        <p class="fx-fade-rise" style="--i: 1">REPLACE: what this gift does, in a sentence or two.</p>
+        <h1 class="fx-fade-rise" id="app-title">Snow Globe</h1>
+        <p class="fx-fade-rise lede" style="--i: 1">Shake it, stir it, then send it. Write one short line and the link carries a little snow globe to someone you like.</p>
       </div>
     </div>
     <div class="container container--narrow">
-      <!-- App content goes here -->
+      <section class="stage" aria-label="Snow globe">
+        <div class="globe-wrap" id="globe-wrap">
+          <canvas id="globe" class="globe-canvas" width="300" height="336" role="button" tabindex="0" aria-label="Snow globe. Press Enter or Space to shake it."></canvas>
+        </div>
+        <p class="plaque" id="plaque" aria-live="polite"></p>
+        <div class="actions">
+          <button type="button" class="btn" id="shake-btn">Shake the globe</button>
+          <button type="button" class="btn btn--ghost" id="motion-btn" aria-pressed="false" hidden>Shake with my phone</button>
+        </div>
+        <p class="hint" id="how">Drag across the glass to stir the snow. Tap or press the button to shake it.</p>
+        <p class="hint" id="motion-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <details class="maker card" id="maker" open>
+        <summary id="maker-summary">Make your own globe</summary>
+        <div class="maker-body">
+          <label for="msg">Your message <span class="opt">(short, up to 60 characters)</span></label>
+          <input id="msg" type="text" autocomplete="off" enterkeyhint="done" value="Wishing you a calm, bright season">
+          <p class="hint count" id="count" aria-live="polite"></p>
+          <fieldset class="scenes">
+            <legend>Scene</legend>
+            <label class="tap-row"><input type="radio" name="scene" value="0" checked> Pine trees</label>
+            <label class="tap-row"><input type="radio" name="scene" value="1"> Cottage</label>
+            <label class="tap-row"><input type="radio" name="scene" value="2"> Snowman</label>
+          </fieldset>
+          <p class="hint">Your message is stored in the link itself, so anyone with the link can read it. Nothing is sent to or kept on a server.</p>
+        </div>
+      </details>
 
       <p class="data-as-of" id="data-as-of" hidden></p>
 
       <div class="share">
-        <button type="button" class="btn" id="share-btn">Share this gift</button>
+        <button type="button" class="btn" id="share-btn">Share this globe</button>
         <p class="data-as-of" id="share-status" role="status" aria-live="polite"></p>
         <input id="share-fallback" type="text" readonly hidden aria-label="Link to copy">
       </div>

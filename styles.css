@@ -5,3 +5,26 @@
 /* App-specific styles go below. Use token variables only; no hard-coded colours. */
 .share { margin-top: var(--space-6); display: grid; gap: var(--space-3); justify-items: start; }
 .share input { width: 100%; max-width: 32rem; }
+.site-main { min-width: 0; max-width: 100%; overflow-x: clip; color-scheme: light; }
+[hidden] { display: none !important; }
+
+/* ---- Snow Globe ---- */
+.lede { color: var(--muted); }
+.stage { display: grid; justify-items: center; gap: var(--space-3); text-align: center; }
+.globe-wrap { width: 100%; max-width: 24rem; transform-origin: 50% 90%; will-change: transform; }
+.globe-canvas { display: block; width: 100%; aspect-ratio: 1 / 1.12; height: auto; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; border-radius: var(--radius-lg); }
+.globe-canvas:active { cursor: grabbing; }
+.plaque { margin: calc(var(--space-2) * -1) 0 0; padding: var(--space-3) var(--space-5); max-width: 24rem; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-pill); box-shadow: var(--shadow-2); font-family: var(--font-serif); font-size: var(--text-lg); line-height: 1.35; overflow-wrap: anywhere; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center; }
+.hint { color: var(--muted); font-size: var(--text-sm); margin: 0; }
+.hint.is-over { color: var(--accent); font-weight: 700; }
+#motion-status:empty { display: none; }
+.maker { margin-top: var(--space-7); }
+.maker > summary { cursor: pointer; font-weight: 600; font-size: var(--text-lg); min-height: var(--tap); display: flex; align-items: center; }
+.maker-body { display: grid; gap: var(--space-3); margin-top: var(--space-3); }
+.maker-body input[type="text"] { width: 100%; }
+.count { min-height: 1.4em; }
+.scenes { border: 0; padding: 0; margin: 0; min-width: 0; }
+.scenes legend { font-weight: 600; padding: 0; margin-bottom: var(--space-1); }
+@media (prefers-reduced-motion: reduce) { .globe-wrap { will-change: auto; } }
+@media print { .actions, .maker, .share, .hint { display: none; } }
