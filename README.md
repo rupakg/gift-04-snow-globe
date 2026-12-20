@@ -1,57 +1,47 @@
-# Plain template (HTML, CSS, JS)
+# Snow Globe (Gift 4)
 
-Base for the plain-stack gift apps. No build step, no dependencies, no third-party scripts. MIT licensed.
+Shake a snow globe, write one short line, and send it as a link. Part of the "Playing Santa: Gifts Unwrapped" series. Free, MIT licensed, provided as-is.
 
-## Use it
+**Your message lives in the link.** Anyone who has the link can read it. Nothing is sent to or stored on a server, and there are no accounts, ads or tracking.
 
-1. Copy this folder to `apps/gift-NN-<slug>/` (it is push-ready as its own repo).
-2. In `index.html` set `data-gift="N"` on `<html>` (the gift number from `series-config.json`), set `data-skin` (`warm` or `utility`), replace `APP NAME` and the `REPLACE` text, and add your app markup inside `<main>`.
-3. Put app logic in `app.js` (or new modules). Use token variables from `tokens/tokens.css`; never fork the token files.
-4. Run locally: `python3 -m http.server 90NN` in this folder (NN = two-digit gift number, so 9001 for gift 1; the hub uses 9000), then open http://localhost:90NN (ES modules need http, not `file://`).
-5. Checks: `npm run lint` and `npm run build` (the build step only runs the repo check: LICENSE, README, disclaimer plumbing, no third-party scripts, key-pattern scan).
+## Stack
 
-## What is shared (do not edit the copies)
+Plain HTML, CSS and ES modules, drawn on a 2D `<canvas>`. No dependencies, no build step, no backend, no third-party scripts, no API keys, system fonts only. The globe (message and scene) is in the URL hash. Nothing is written to `localStorage`.
 
-- `series-config.json` and `series-config.js`: series name, title pattern, disclaimer, license and hub URLs, the 16 gifts. Edit only `templates/series-config.json`, then run `python execution/scripts/holiday_sync_templates.py`.
-- `tokens/`: tokens, motion primitives (`fx-fade-rise`, `fx-reveal`, `fx-sparkle`, `fx-ribbon`, `fx-confetti`) and `graphics.js` helpers. Frozen at end of Dec 14.
-- `scripts/check-repo.mjs`: shared repo check, also run in CI.
+## Run it
 
-## Shell
+```
+python3 -m http.server 9004   # then open http://localhost:9004 (ES modules need http, not file://)
+npm test                      # share link format, snow physics, shake detector, footer config (node:test, Node 20+)
+npm run lint
+npm run build                 # repo check: LICENSE, README, disclaimer, no third-party scripts, key scan
+node --experimental-websocket scripts/browser-check.mjs [screenshotDir]   # optional: needs Google Chrome; layout at 320/375/414/768, drag, tap, keyboard, link round trip, reduced motion
+```
 
-`shell.js` renders the header and footer from config: disclaimer, MIT link, "Gift N" badge (no total) and hub link, then the author credit ("Made with a red heart by Rupak Ganguly", linked) and a "Follow: Substack | X | LinkedIn" row, both centered on their own lines. The credit and links come from `author` in `series-config.json` (single source, synced by `holiday_sync_templates.py`); never retype them. Favicons (`favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`) are generated per app by `execution/scripts/holiday_favicons.py --app . --patch-html` (accent from the gift's config; Next.js: `--out public`). `share.js` provides the share button (Web Share API, copy-link fallback). Copy is never retyped per app.
+## How it works
 
-## Data and "Data as of"
+- **Drag** across the glass to stir the snow. **Tap** the globe (or press Enter or Space on it, or use the "Shake the globe" button) to shake it. This is the primary path and works everywhere.
+- **Phone shake** is an optional extra. The "Shake with my phone" button shows only on touch devices. On iPhone and iPad it asks for motion access (Safari requires a tap to ask); if you say no, drag and tap still work. Nothing is read until you turn it on, and nothing is sent anywhere.
+- **Share link**: `#sg1=<base64url( UTF-8 JSON [1, message, sceneIndex] )>`. Message is at most 60 characters (counted by code point), 3 scenes (pine trees, cottage, snowman), link under 400 characters. A damaged or edited link falls back to the default globe. Messages are shown as plain text only.
+- **Particle cap**: at most 160 flakes (110 on screens under 480 px wide, 90 for the still reduced-motion view). If frames run slow the app drops to 50. The animation loop stops entirely when the snow has settled, when the tab is hidden and when the globe is scrolled off screen.
+- **Reduced motion** (`prefers-reduced-motion: reduce`): the globe is a still snowy picture. Tap or the button re-scatters the flakes instantly; nothing animates and phone shake is hidden.
+- Dragging on the globe does not scroll the page (so the stir works on a phone); scroll from the text or margins.
 
-Put data in `data/*.json` with a `dataAsOf` field and call `loadData("name")` from `app.js`; the "Data as of" line fills itself.
+## Files
+
+`link.js` link format (design comment at the top); `snow.js` physics (pure functions over typed arrays, shared by the browser and the tests); `art.js` canvas art (globe, scenes, base; static layers drawn once); `app.js` UI wiring; `styles.css`; `tests/`; `scripts/browser-check.mjs`.
 
 ## Open Graph
 
-Per-app image slot: `og/og.png` (1200 x 630). Replace the `REPLACE_ME` host in `index.html` once the Vercel URL exists. Check the preview on the unlisted URL before release and never change the image afterwards.
-
-## Motion
-
-Animate `transform` and `opacity` only. Define animations inside `@media (prefers-reduced-motion: no-preference)`. See `tokens/motion.css`. No external assets.
-
-## Security
-
-`vercel.json` sets a strict Content-Security-Policy (self only), which also blocks accidental third-party scripts. Inline `<script>` is not allowed by it.
+`og/og.png` is an original 1200 x 630 image (source `og/og.svg`, rendered with `rsvg-convert`). The OG tags in `index.html` still use the `REPLACE_ME` host; replace it once the Vercel URL exists, then check the preview on the unlisted URL before release.
 
 ## Attributions
 
-List any third-party art, fonts or code here (none by default).
+All art (globe, scenes, base, favicon, OG image) is original and drawn in code. System fonts only. No third-party assets or code.
 
 ## Responsive checklist
 
-- [ ] Viewport meta (`width=device-width, initial-scale=1, viewport-fit=cover`) or Next.js `viewport` export present (enforced by `check-repo.mjs`).
-- [ ] No horizontal scroll at 320 px wide; test 320, 375, 414, 768.
-- [ ] Mobile-first CSS; breakpoints 360, 600, 900 px; fluid type and spacing from tokens.
-- [ ] Tap targets at least 44x44 px (`--tap`); spacing between adjacent targets.
-- [ ] Inputs at 16 px font-size minimum (no iOS zoom).
-- [ ] `100dvh`, never `100vh`; safe-area insets respected (`--safe-*`).
-- [ ] Canvas sized with `fitCanvas()` (devicePixelRatio); SVG uses viewBox and `width: 100%`.
-- [ ] Every hover effect has a touch equivalent (`:active` or `:focus-visible`); use `@media (hover: hover)`.
-- [ ] Print output unchanged.
-- [ ] Checked on a real phone before release (not done by the foundation build).
+Built mobile-first on the template base. Checked in headless Chrome at 320, 375, 414 and 768 px (no horizontal scroll, tap targets at least 44 px, canvas sized with devicePixelRatio, capped at 3x). Not yet checked on a real phone (needs author test).
 
 ## License
 

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBF6EE"/><stop offset="1" stop-color="#F3E9DA"/></linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07222D"/><stop offset="0.6" stop-color="#104C62"/><stop offset="1" stop-color="#5FA3BA"/></linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7B5233"/><stop offset="1" stop-color="#5B3A22"/></linearGradient>
+    <radialGradient id="hl" cx="0.3" cy="0.25" r="0.6"><stop offset="0" stop-color="#fff" stop-opacity="0.32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="moon"><stop offset="0" stop-color="#FFF6DA"/><stop offset="0.7" stop-color="#F3E3B0"/><stop offset="1" stop-color="#F3E3B0" stop-opacity="0"/></radialGradient>
+    <clipPath id="glass"><circle cx="900" cy="270" r="215"/></clipPath>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <!-- base -->
+  <path d="M780 440 H1020 L1060 590 H740 Z" fill="url(#wood)"/>
+  <rect x="752" y="515" width="296" height="22" fill="#14607A"/><rect x="752" y="515" width="296" height="2" fill="#E3BE6E"/><rect x="752" y="535" width="296" height="2" fill="#E3BE6E"/>
+  <!-- inside -->
+  <g clip-path="url(#glass)">
+    <rect x="685" y="55" width="430" height="430" fill="url(#sky)"/>
+    <circle cx="1010" cy="170" r="34" fill="url(#moon)"/>
+    <g fill="#fff" fill-opacity="0.85"><circle cx="790" cy="140" r="2.2"/><circle cx="850" cy="105" r="1.8"/><circle cx="930" cy="95" r="2.4"/><circle cx="1030" cy="110" r="1.8"/><circle cx="760" cy="230" r="1.8"/><circle cx="975" cy="235" r="1.6"/></g>
+    <path d="M685 400 Q760 355 840 380 T1000 372 T1115 390 V485 H685 Z" fill="#8FB8C8"/>
+    <path d="M685 420 Q900 380 1115 420 V485 H685 Z" fill="#F6F9FB"/>
+    <path d="M685 450 Q900 415 1115 450 V485 H685 Z" fill="#CFE0EA"/>
+    <!-- pines -->
+    <g>
+      <rect x="803" y="400" width="8" height="22" fill="#5B3A22"/><path d="M807 310 L845 370 H769Z" fill="#143F31"/><path d="M807 345 L855 405 H759Z" fill="#1D5A44"/><path d="M807 310 L826 340 Q807 332 788 340Z" fill="#F6F9FB"/>
+      <rect x="896" y="360" width="10" height="55" fill="#5B3A22"/><path d="M901 215 L948 295 H854Z" fill="#143F31"/><path d="M901 262 L962 345 H840Z" fill="#1D5A44"/><path d="M901 310 L975 398 H827Z" fill="#143F31"/>
+      <path d="M901 215 L924 255 Q901 246 878 255Z" fill="#F6F9FB"/><path d="M901 262 L930 305 Q901 296 872 305Z" fill="#F6F9FB"/>
+      <path d="M901 192 l5 11 12 1 -9 8 3 12 -11 -6 -11 6 3 -12 -9 -8 12 -1z" fill="#E3BE6E"/>
+      <rect x="999" y="405" width="8" height="18" fill="#5B3A22"/><path d="M1003 330 L1035 380 H971Z" fill="#143F31"/><path d="M1003 360 L1043 412 H963Z" fill="#1D5A44"/><path d="M1003 330 L1019 355 Q1003 349 987 355Z" fill="#F6F9FB"/>
+    </g>
+    <g fill="#fff" fill-opacity="0.95"><circle cx="740" cy="190" r="5"/><circle cx="790" cy="270" r="4"/><circle cx="830" cy="160" r="6"/><circle cx="880" cy="320" r="4"/><circle cx="940" cy="150" r="5"/><circle cx="975" cy="290" r="6"/><circle cx="1050" cy="230" r="4"/><circle cx="1085" cy="330" r="5"/><circle cx="850" cy="395" r="4"/><circle cx="960" cy="410" r="5"/><circle cx="720" cy="340" r="4"/><circle cx="1070" cy="140" r="3"/><circle cx="780" cy="95" r="3"/><circle cx="1000" cy="75" r="4"/></g>
+    <circle cx="900" cy="270" r="215" fill="url(#hl)"/>
+  </g>
+  <circle cx="900" cy="270" r="215" fill="none" stroke="#fff" stroke-opacity="0.6" stroke-width="3"/>
+  <path d="M758 190 A150 150 0 0 1 810 120" fill="none" stroke="#fff" stroke-opacity="0.7" stroke-width="6" stroke-linecap="round"/>
+  <!-- text -->
+  <text x="84" y="192" font-family="Helvetica Neue, Arial, sans-serif" font-size="22" letter-spacing="3" fill="#6B5D52">PLAYING SANTA: GIFTS UNWRAPPED</text>
+  <text x="80" y="318" font-family="Georgia, 'Iowan Old Style', serif" font-weight="700" font-size="96" fill="#2A2420">Snow Globe</text>
+  <text x="84" y="410" font-family="Helvetica Neue, Arial, sans-serif" font-size="34" fill="#6B5D52">Shake it, add a line, send it.</text>
+  <rect x="84" y="518" width="140" height="52" rx="26" fill="#14607A"/>
+  <text x="154" y="552" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="22" letter-spacing="2" fill="#fff">GIFT 4</text>
+</svg>
