@@ -1,6 +1,10 @@
 # Snow Globe (Gift 4)
 
-Shake a snow globe, write one short line, and send it as a link. Part of the Playing Santa: Gifts Unwrapped series. Find every gift at the [Gifting Apps Hub](https://playing-santa-hub.vercel.app/). Free, MIT licensed, provided as-is.
+Shake a snow globe, write one short line, and send it as a link. Free, MIT licensed, provided as-is.
+
+Part of the Playing Santa: Gifts Unwrapped series. Find every gift at the [Gifting Apps Hub](https://playing-santa-hub.vercel.app/).
+
+Try it: [Snow Globe](https://gift-04-snow-globe.vercel.app/)
 
 **Your message lives in the link.** Anyone who has the link can read it. Nothing is sent to or stored on a server, and there are no accounts, ads or tracking.
 
