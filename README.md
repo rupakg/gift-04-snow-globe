@@ -33,7 +33,7 @@ node --experimental-websocket scripts/browser-check.mjs [screenshotDir]   # opti
 
 ## Open Graph
 
-`og/og.png` is an original 1200 x 630 image (source `og/og.svg`, rendered with `rsvg-convert`). The OG tags in `index.html` still use the `REPLACE_ME` host; replace it once the Vercel URL exists, then check the preview on the unlisted URL before release.
+`og/og.png` is an original 1200 x 630 image (source `og/og.svg`, rendered with `rsvg-convert`). Its OG tags point at https://gift-04-snow-globe.vercel.app/ ; check the preview on that URL before release.
 
 ## Attributions
 
