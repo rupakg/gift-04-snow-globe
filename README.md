@@ -1,8 +1,19 @@
 # Snow Globe (Gift 4)
 
-Shake a snow globe, write one short line, and send it as a link. Part of the "Playing Santa: Gifts Unwrapped" series. Free, MIT licensed, provided as-is.
+Shake a snow globe, write one short line, and send it as a link. Part of the Playing Santa: Gifts Unwrapped series. Find every gift at the [Gifting Apps Hub](https://playing-santa-hub.vercel.app/). Free, MIT licensed, provided as-is.
 
 **Your message lives in the link.** Anyone who has the link can read it. Nothing is sent to or stored on a server, and there are no accounts, ads or tracking.
+
+## How to use
+
+1. Open the app. The globe gives a little hello shake when the page loads.
+2. **Drag** across the glass to stir the snow. **Tap** the globe, or press **Shake the globe**, to shake it. With a keyboard, focus the globe and press Enter or Space.
+3. On a phone, you can press **Shake with my phone** to shake the real device. On iPhone, allow motion access when asked. Drag and tap work without it.
+4. Open **Make your own globe**. Type your message (up to 60 characters; the counter shows how many you have used) and choose a scene: pines, cottage or snowman.
+5. Copy or share the link the app makes. It holds your message and scene, so anyone with the link can read it.
+6. Whoever opens your link sees your globe with your message on the plaque. They can shake it, then make their own.
+
+If your device asks for less motion, the globe is a still picture and a tap re-scatters the flakes.
 
 ## Stack
 
