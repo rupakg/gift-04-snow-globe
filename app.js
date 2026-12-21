@@ -24,7 +24,8 @@ const DEFAULT_MESSAGE = msgInput.value;
 document.querySelector(".skip-link")?.addEventListener("click", (e) => { e.preventDefault(); $("main").focus(); });
 
 // ---------- state ----------
-const state = { message: DEFAULT_MESSAGE, scene: 0, received: false };
+const DEFAULT_SCENE = 3; // Santa's sleigh
+const state = { message: DEFAULT_MESSAGE, scene: DEFAULT_SCENE, received: false };
 const reducedQuery = matchMedia("(prefers-reduced-motion: reduce)");
 const accent = () => getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || gift.accent;
 
