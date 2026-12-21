@@ -28,3 +28,8 @@
 .scenes legend { font-weight: 600; padding: 0; margin-bottom: var(--space-1); }
 @media (prefers-reduced-motion: reduce) { .globe-wrap { will-change: auto; } }
 @media print { .actions, .maker, .share, .hint { display: none; } }
+
+.hero-globe { display: block; width: clamp(88px, 26vw, 124px); color: var(--text); margin-bottom: var(--space-3); }
+@media (prefers-reduced-motion: no-preference) { .hero-flakes { animation: hero-drift 4s ease-in-out infinite alternate; } }
+@keyframes hero-drift { to { transform: translateY(5px); } }
+@media print { .hero-globe { display: none; } }

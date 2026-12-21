@@ -154,7 +154,7 @@ function readForm() {
   const raw = msgInput.value, over = length(raw.trim()) - MAX_MESSAGE;
   state.message = cleanMessage(raw);
   state.scene = Number(document.querySelector("input[name=scene]:checked").value);
-  countEl.textContent = over > 0 ? `${over} too many. The end will be cut off.` : `${length(state.message)} of ${MAX_MESSAGE}`;
+  countEl.textContent = over > 0 ? `${over} too many. The end will be cut off.` : `${length(state.message)} of ${MAX_MESSAGE} characters`;
   countEl.classList.toggle("is-over", over > 0);
 }
 let lastScene = state.scene;
