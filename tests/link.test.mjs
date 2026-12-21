@@ -8,6 +8,11 @@ test("known vector", () => {
   assert.deepEqual(decode("#sg1=WzEsIkhpIiwyXQ"), { message: "Hi", scene: 2 });
 });
 
+test("scenes 3 and 4 (sleigh, workshop) have stable indexes and a known vector", () => {
+  assert.equal(SCENES[3].id, "sleigh"); assert.equal(SCENES[4].id, "workshop"); assert.equal(SCENES.length, 5);
+  assert.equal(encode("Hi", 4), "#sg1=WzEsIkhpIiw0XQ"); assert.deepEqual(decode("#sg1=WzEsIkhpIiwzXQ"), { message: "Hi", scene: 3 });
+});
+
 test("round trip: plain, accents, emoji, CJK, quotes", () => {
   for (const m of ["Happy holidays", "Joyeux Noël, café", "Season's greetings \"friend\"", "雪の夜 ❄️🎄", "", "a"]) {
     for (let s = 0; s < SCENES.length; s++) assert.deepEqual(decode(encode(m, s)), { message: cleanMessage(m), scene: s });

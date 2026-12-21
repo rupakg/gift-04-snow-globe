@@ -4,7 +4,7 @@
 //
 // The whole globe lives in the URL hash, so there is no server and nothing to leak: the
 // hash is never sent to a host. The message is public text (anyone with the link can read it);
-// it is NOT scrambled. Caps: message 60 characters (by code point), 3 scenes, link under 400 chars.
+// it is NOT scrambled. Caps: message 60 characters (by code point), 5 scenes, link under 400 chars.
 // A bad or edited link returns null and the page falls back to the default globe.
 
 export const VERSION = 1;
@@ -15,6 +15,8 @@ export const SCENES = [
   { id: "pines", label: "Pine trees" },
   { id: "cottage", label: "Cottage" },
   { id: "snowman", label: "Snowman" },
+  { id: "sleigh", label: "Santa's sleigh" },
+  { id: "workshop", label: "Elf workshop" },
 ];
 
 /** Count code points, not UTF-16 units, so an emoji counts as one. */
