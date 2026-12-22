@@ -1,6 +1,6 @@
 // Snow physics. Pure functions over typed arrays so Node tests and the browser share them.
 //
-// Units: the globe is a circle of radius 1 centred on (0, 0); y grows downward.
+// Units: the globe is a circle of radius 1 centered on (0, 0); y grows downward.
 // Particle cap: MAX_PARTICLES is a hard ceiling; budget() picks fewer on small screens.
 // States: moving (rest = 0) or resting on the floor (rest = 1). A world where every flake rests
 // costs nothing: the app stops its animation loop until the next shake, stir or tap.
