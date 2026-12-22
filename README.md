@@ -1,5 +1,7 @@
 # Snow Globe (Gift 4)
 
+![Snow Globe preview](og/og.png)
+
 Shake a snow globe, write one short line, and send it as a link. Free, MIT licensed, provided as-is.
 
 Part of the Playing Santa: Gifts Unwrapped series. Find every gift at the [Gifting Apps Hub](https://playing-santa-hub.vercel.app/).
